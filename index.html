@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNKNOWN STORE</title>
+  <meta name="description" content="UNKNOWN STORE - Digital subscriptions, top-ups, and premium services." />
+  <style>
+    :root{
+      --bg:#0b0f19;
+      --bg-2:#121826;
+      --card:#141c2c;
+      --card-2:#182236;
+      --line:rgba(255,255,255,.08);
+      --text:#f5f7fa;
+      --muted:#97a3b6;
+      --blue:#2f6bff;
+      --blue-2:#60a5fa;
+      --green:#22c55e;
+      --shadow:0 18px 50px rgba(0,0,0,.35);
+      --radius:22px;
+      --radius-sm:16px;
+      --container:1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(47,107,255,.18), transparent 22%),
+        radial-gradient(circle at top left, rgba(96,165,250,.10), transparent 18%),
+        linear-gradient(180deg, #09101c 0%, #0b0f19 100%);
+      color:var(--text);
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    .container{width:min(var(--container), calc(100% - 32px)); margin:0 auto}
+    .section{padding:84px 0}
+    .section-title{font-size:clamp(1.8rem, 1rem + 2vw, 3rem); margin:0 0 14px; letter-spacing:-.03em}
+    .section-subtitle{color:var(--muted); max-width:760px; line-height:1.7; margin:0 0 26px}
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:14px 22px; border-radius:14px; font-weight:700; border:1px solid transparent;
+      transition:.25s ease; cursor:pointer;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg, var(--blue), var(--blue-2));
+      color:white; box-shadow:0 12px 30px rgba(47,107,255,.28);
+    }
+    .btn-primary:hover{transform:translateY(-2px); box-shadow:0 14px 32px rgba(47,107,255,.36)}
+    .btn-secondary{
+      border-color:var(--line); color:var(--text); background:rgba(255,255,255,.02)
+    }
+    .btn-secondary:hover{background:rgba(255,255,255,.05)}
+
+    .badge{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:10px 14px; border-radius:999px;
+      border:1px solid rgba(96,165,250,.2);
+      background:rgba(96,165,250,.08);
+      color:#cfe3ff; font-size:.95rem; font-weight:600;
+    }
+
+    .nav-wrap{
+      position:sticky; top:0; z-index:40;
+      backdrop-filter:saturate(180%) blur(16px);
+      background:rgba(8,12,20,.65);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      min-height:78px;
+    }
+    .brand{display:flex; align-items:center; gap:14px; font-weight:900; letter-spacing:.12em}
+    .brand-mark{
+      width:42px; height:42px; border-radius:14px; display:grid; place-items:center;
+      background:linear-gradient(135deg, var(--blue), #7ab8ff);
+      color:white; font-weight:900; box-shadow:0 12px 30px rgba(47,107,255,.28);
+    }
+    .nav-links{display:flex; align-items:center; gap:26px}
+    .nav-links a{color:var(--muted); font-weight:600}
+    .nav-links a:hover{color:var(--text)}
+    .menu-btn{display:none}
+
+    .hero{
+      padding:86px 0 54px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-grid{
+      display:grid; grid-template-columns:1.08fr .92fr; gap:34px; align-items:center;
+    }
+    .hero h1{
+      font-size:clamp(2.5rem, 1.5rem + 3.8vw, 5.6rem);
+      line-height:.95; letter-spacing:-.05em; margin:20px 0 18px;
+      max-width:760px;
+    }
+    .hero p{
+      color:var(--muted); font-size:1.06rem; line-height:1.9; max-width:680px; margin:0 0 30px
+    }
+    .hero-actions{display:flex; gap:14px; flex-wrap:wrap}
+    .hero-points{
+      display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:24px;
+    }
+    .point{
+      padding:14px 16px; border:1px solid var(--line); background:rgba(255,255,255,.02);
+      border-radius:16px; color:#d8e1ef; font-weight:700; text-align:center;
+    }
+
+    .hero-card{
+      background:linear-gradient(180deg, rgba(20,28,44,.95), rgba(12,18,30,.98));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:28px; padding:24px; box-shadow:var(--shadow);
+      position:relative; overflow:hidden;
+    }
+    .hero-card::before{
+      content:""; position:absolute; inset:auto -40px -40px auto; width:180px; height:180px;
+      background:radial-gradient(circle, rgba(96,165,250,.32), transparent 62%);
+    }
+    .phone{
+      border-radius:28px; border:1px solid rgba(255,255,255,.1);
+      padding:16px; background:linear-gradient(180deg, #09111e, #111a2b);
+      max-width:430px; margin:0 auto;
+    }
+    .phone-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px}
+    .phone-badge{font-size:.85rem; color:#d7e8ff; background:rgba(47,107,255,.14); border:1px solid rgba(47,107,255,.22); padding:8px 12px; border-radius:999px}
+    .mini-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:12px}
+    .mini-card,.pricing-card,.mini-product{
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.07); border-radius:18px;
+    }
+    .mini-card{padding:15px}
+    .mini-card strong{display:block; margin-bottom:4px}
+    .mini-card span{color:var(--muted); font-size:.94rem}
+    .pricing-card{padding:18px}
+    .pricing-header{display:flex; justify-content:space-between; align-items:center; margin-bottom:12px}
+    .pricing-list{display:grid; gap:10px}
+    .mini-product{
+      padding:12px 14px; display:flex; justify-content:space-between; align-items:center;
+    }
+    .mini-product small{display:block; color:var(--muted)}
+    .price{font-weight:800}
+    .tag{font-size:.8rem; color:#dce9ff; background:rgba(96,165,250,.12); border:1px solid rgba(96,165,250,.22); padding:7px 10px; border-radius:999px}
+
+    .stats{
+      display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:28px
+    }
+    .stat{
+      padding:22px; background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:18px;
+    }
+    .stat strong{display:block; font-size:1.45rem; margin-bottom:6px}
+    .stat span{color:var(--muted)}
+
+    .cards{
+      display:grid; grid-template-columns:repeat(4,1fr); gap:18px;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow);
+    }
+    .icon{
+      width:54px; height:54px; border-radius:16px; display:grid; place-items:center;
+      background:linear-gradient(135deg, rgba(47,107,255,.20), rgba(96,165,250,.10));
+      border:1px solid rgba(96,165,250,.18); font-size:1.35rem; margin-bottom:16px;
+    }
+    .card h3{margin:0 0 8px; font-size:1.12rem}
+    .card p{margin:0; color:var(--muted); line-height:1.7}
+
+    .pricing-grid{
+      display:grid; grid-template-columns:1.1fr .9fr; gap:20px;
+    }
+    .pricing-box{
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      border:1px solid var(--line); border-radius:28px; padding:26px;
+    }
+    .pricing-box h3{margin:0 0 18px; font-size:1.35rem}
+    .price-table{display:grid; gap:12px}
+    .row{
+      display:grid; grid-template-columns:1fr auto auto; gap:16px; align-items:center;
+      padding:14px 16px; border-radius:18px; border:1px solid rgba(255,255,255,.07);
+      background:rgba(255,255,255,.02);
+    }
+    .row small{color:var(--muted)}
+    .pill{
+      font-size:.82rem; padding:8px 11px; border-radius:999px;
+      background:rgba(34,197,94,.10); border:1px solid rgba(34,197,94,.18); color:#bcf7cf;
+      font-weight:700;
+    }
+
+    .about{
+      display:grid; grid-template-columns:1.1fr .9fr; gap:20px;
+    }
+    .glass{
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border:1px solid var(--line); border-radius:28px; padding:26px;
+    }
+    .list{display:grid; gap:12px; margin-top:18px}
+    .list-item{
+      display:flex; gap:12px; align-items:flex-start;
+      padding:14px 16px; border-radius:16px; background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.06);
+    }
+    .check{
+      width:26px; height:26px; flex:0 0 auto; border-radius:999px; display:grid; place-items:center;
+      background:rgba(34,197,94,.12); color:#baf7ce; border:1px solid rgba(34,197,94,.18)
+    }
+
+    .contact-grid{
+      display:grid; grid-template-columns:1fr .95fr; gap:20px;
+    }
+    .contact-card{
+      background:linear-gradient(135deg, rgba(47,107,255,.12), rgba(255,255,255,.02));
+      border:1px solid rgba(96,165,250,.14); border-radius:28px; padding:26px; box-shadow:var(--shadow);
+    }
+    .contact-item{
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      padding:16px 18px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06);
+      border-radius:18px; margin-top:12px;
+    }
+
+    .footer{
+      padding:24px 0 44px; color:var(--muted)
+    }
+    .footer-line{
+      border-top:1px solid var(--line); padding-top:20px;
+      display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    }
+
+    .muted{color:var(--muted)}
+    .spacer{height:8px}
+
+    @media (max-width: 1100px){
+      .hero-grid,.pricing-grid,.about,.contact-grid{grid-template-columns:1fr}
+      .cards{grid-template-columns:repeat(2,1fr)}
+      .stats{grid-template-columns:repeat(2,1fr)}
+    }
+
+    @media (max-width: 760px){
+      .nav-links{
+        position:fixed; inset:79px 16px auto 16px; background:#0f1624; border:1px solid var(--line);
+        border-radius:20px; padding:16px; display:none; flex-direction:column; align-items:flex-start; box-shadow:var(--shadow)
+      }
+      .nav-links.show{display:flex}
+      .menu-btn{
+        display:inline-flex; align-items:center; justify-content:center;
+        width:46px; height:46px; border-radius:14px;
+        border:1px solid var(--line); background:rgba(255,255,255,.02); color:var(--text)
+      }
+      .hero{padding-top:58px}
+      .cards{grid-template-columns:1fr}
+      .stats,.hero-points{grid-template-columns:1fr}
+      .row{grid-template-columns:1fr auto}
+      .row small{grid-column:1/-1}
+      .section{padding:68px 0}
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-mark">U</span>
+        <span>UNKNOWN STORE</span>
+      </a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#categories">Categories</a>
+        <a href="#pricing">Prices</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-primary" href="https://wa.me/22224620602" target="_blank">Order Now</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">⚡ Fast delivery • Premium digital services • Trusted support</span>
+        <h1>Professional digital store for subscriptions & top-ups.</h1>
+        <p>
+          UNKNOWN STORE is built to look premium, clear, and trustworthy. Sell Snapchat+, Netflix,
+          gaming top-ups, and digital services in one clean website that feels modern on mobile and desktop.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pricing">See Prices</a>
+          <a class="btn btn-secondary" href="https://wa.me/22224620602" target="_blank">WhatsApp Support</a>
+        </div>
+
+        <div class="hero-points">
+          <div class="point">✔ Clean premium design</div>
+          <div class="point">✔ Easy mobile shopping</div>
+          <div class="point">✔ Built for your brand</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <strong>3</strong>
+            <span>Main product lines</span>
+          </div>
+          <div class="stat">
+            <strong>11</strong>
+            <span>Ready price items</span>
+          </div>
+          <div class="stat">
+            <strong>24/7</strong>
+            <span>Order requests</span>
+          </div>
+          <div class="stat">
+            <strong>MRU</strong>
+            <span>Local pricing format</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="phone">
+          <div class="phone-top">
+            <strong>UNKNOWN STORE</strong>
+            <span class="phone-badge">Live Catalog</span>
+          </div>
+
+          <div class="mini-grid">
+            <div class="mini-card">
+              <strong>👻 Snapchat+</strong>
+              <span>Premium plans</span>
+            </div>
+            <div class="mini-card">
+              <strong>🎬 Netflix</strong>
+              <span>Monthly access</span>
+            </div>
+            <div class="mini-card">
+              <strong>🎮 PUBG UC</strong>
+              <span>Fast top-up</span>
+            </div>
+            <div class="mini-card">
+              <strong>💬 Support</strong>
+              <span>WhatsApp order</span>
+            </div>
+          </div>
+
+          <div class="pricing-card">
+            <div class="pricing-header">
+              <strong>Featured prices</strong>
+              <span class="tag">Best Seller</span>
+            </div>
+
+            <div class="pricing-list">
+              <div class="mini-product">
+                <div>
+                  <strong>Snapchat+ 3 Months</strong>
+                  <small>Premium subscription</small>
+                </div>
+                <div class="price">220 MRU</div>
+              </div>
+              <div class="mini-product">
+                <div>
+                  <strong>Netflix Monthly</strong>
+                  <small>Streaming subscription</small>
+                </div>
+                <div class="price">200 MRU</div>
+              </div>
+              <div class="mini-product">
+                <div>
+                  <strong>PUBG UC 720</strong>
+                  <small>Game top-up</small>
+                </div>
+                <div class="price">500 MRU</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="categories">
+    <div class="container">
+      <h2 class="section-title">Main categories</h2>
+      <p class="section-subtitle">
+        A clean category section makes your store easier to browse. These cards are designed for your current products,
+        but you can duplicate them later for TikTok Coins, Shahid VIP, OSN+, Free Fire, gift cards, or more.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="icon">👻</div>
+          <h3>Snapchat+</h3>
+          <p>Offer 3, 6, and 12 month plans with a premium card style and simple order button.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🎬</div>
+          <h3>Netflix</h3>
+          <p>Display monthly subscription clearly with one strong CTA and a trust-focused layout.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🎮</div>
+          <h3>PUBG UC</h3>
+          <p>Show all UC amounts in a neat grid so buyers can compare instantly and order fast.</p>
+        </div>
+        <div class="card">
+          <div class="icon">💬</div>
+          <h3>Direct Support</h3>
+          <p>Push visitors to WhatsApp for fast orders and keep Snapchat visible as a secondary contact.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="container pricing-grid">
+      <div class="pricing-box">
+        <h2 class="section-title" style="margin-top:0">Pricing section</h2>
+        <p class="section-subtitle">This section is already filled with your current prices. Later you can change any line quickly.</p>
+
+        <h3>👻 Snapchat+</h3>
+        <div class="price-table">
+          <div class="row">
+            <div><strong>Snapchat+ 3 Months</strong><small>Premium subscription plan</small></div>
+            <span class="pill">Popular</span>
+            <strong>220 MRU</strong>
+          </div>
+          <div class="row">
+            <div><strong>Snapchat+ 6 Months</strong><small>Extended premium access</small></div>
+            <span class="pill">Value</span>
+            <strong>450 MRU</strong>
+          </div>
+          <div class="row">
+            <div><strong>Snapchat+ 12 Months</strong><small>Best long-term option</small></div>
+            <span class="pill">Best Deal</span>
+            <strong>900 MRU</strong>
+          </div>
+        </div>
+
+        <div class="spacer"></div>
+        <h3>🎬 Netflix</h3>
+        <div class="price-table">
+          <div class="row">
+            <div><strong>Netflix Monthly</strong><small>Streaming access</small></div>
+            <span class="pill">Monthly</span>
+            <strong>200 MRU</strong>
+          </div>
+        </div>
+
+        <div class="spacer"></div>
+        <h3>🎮 PUBG UC</h3>
+        <div class="price-table">
+          <div class="row"><div><strong>60 UC</strong><small>Starter top-up</small></div><span class="pill">Quick</span><strong>50 MRU</strong></div>
+          <div class="row"><div><strong>120 UC</strong><small>Small top-up</small></div><span class="pill">Easy</span><strong>100 MRU</strong></div>
+          <div class="row"><div><strong>180 UC</strong><small>Flexible top-up</small></div><span class="pill">Popular</span><strong>150 MRU</strong></div>
+          <div class="row"><div><strong>360 UC</strong><small>Medium top-up</small></div><span class="pill">Value</span><strong>250 MRU</strong></div>
+          <div class="row"><div><strong>720 UC</strong><small>Large top-up</small></div><span class="pill">Best Seller</span><strong>500 MRU</strong></div>
+          <div class="row"><div><strong>1080 UC</strong><small>Power pack</small></div><span class="pill">Strong</span><strong>850 MRU</strong></div>
+          <div class="row"><div><strong>1800 UC</strong><small>High amount</small></div><span class="pill">Pro</span><strong>1300 MRU</strong></div>
+          <div class="row"><div><strong>3600 UC</strong><small>Ultimate top-up</small></div><span class="pill">Max</span><strong>2550 MRU</strong></div>
+        </div>
+      </div>
+
+      <div class="pricing-box">
+        <h3>Ready order panel</h3>
+        <p class="section-subtitle">This side block is made to convert visitors into buyers fast.</p>
+
+        <div class="card" style="padding:20px; margin-bottom:14px">
+          <div class="icon">🚀</div>
+          <h3 style="margin-bottom:8px">Fast order process</h3>
+          <p>Customer chooses a plan, clicks order, then sends the request on WhatsApp.</p>
+        </div>
+
+        <div class="card" style="padding:20px; margin-bottom:14px">
+          <div class="icon">🔒</div>
+          <h3 style="margin-bottom:8px">Trust-focused layout</h3>
+          <p>Use clean spacing, clear prices, and contact buttons to make the store feel safe and professional.</p>
+        </div>
+
+        <div class="card" style="padding:20px">
+          <div class="icon">🎯</div>
+          <h3 style="margin-bottom:8px">Easy to expand</h3>
+          <p>Add new products later like TikTok Coins, Shahid VIP, OSN+, Free Fire, Apple cards, and more.</p>
+        </div>
+
+        <div style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap">
+          <a class="btn btn-primary" href="https://wa.me/22224620602" target="_blank">Order via WhatsApp</a>
+          <a class="btn btn-secondary" href="#contact">Store Contacts</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why-us">
+    <div class="container about">
+      <div class="glass">
+        <h2 class="section-title" style="margin-top:0">Why this design works</h2>
+        <p class="section-subtitle">
+          Your store should not feel crowded. It should look premium, easy to understand, and strong on mobile.
+          This design uses a dark luxury background, electric blue highlights, and simple cards that match your brand.
+        </p>
+
+        <div class="list">
+          <div class="list-item">
+            <div class="check">✓</div>
+            <div><strong>Professional color system</strong><div class="muted">Dark background with electric blue accents keeps the store modern and trusted.</div></div>
+          </div>
+          <div class="list-item">
+            <div class="check">✓</div>
+            <div><strong>Clear visual hierarchy</strong><div class="muted">Big hero section, strong buttons, then product categories, then pricing.</div></div>
+          </div>
+          <div class="list-item">
+            <div class="check">✓</div>
+            <div><strong>Built for conversions</strong><div class="muted">Contact buttons appear early so visitors can order quickly without confusion.</div></div>
+          </div>
+          <div class="list-item">
+            <div class="check">✓</div>
+            <div><strong>Easy future upgrades</strong><div class="muted">Add extra services without changing the whole structure of the page.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass">
+        <h3 style="margin-top:0; font-size:1.5rem">Suggested next products</h3>
+        <p class="section-subtitle">You can duplicate the same design blocks for these later.</p>
+        <div class="cards" style="grid-template-columns:1fr 1fr; gap:14px">
+          <div class="card" style="padding:18px"><div class="icon">🪙</div><h3>TikTok Coins</h3><p>Top-up packs and creator support offers.</p></div>
+          <div class="card" style="padding:18px"><div class="icon">📺</div><h3>Shahid VIP</h3><p>Streaming plans with local pricing.</p></div>
+          <div class="card" style="padding:18px"><div class="icon">🔥</div><h3>Free Fire</h3><p>Diamonds and gaming top-up cards.</p></div>
+          <div class="card" style="padding:18px"><div class="icon">🎁</div><h3>Gift Cards</h3><p>Apple, Google Play, and other digital cards.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-card">
+        <h2 class="section-title" style="margin-top:0">Contact UNKNOWN STORE</h2>
+        <p class="section-subtitle">
+          Keep the order process simple. Show the two main contact methods clearly and repeat them at the bottom of the page.
+        </p>
+
+        <div class="contact-item">
+          <div>
+            <strong>WhatsApp</strong>
+            <div class="muted">+222 24620602</div>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/22224620602" target="_blank">Message</a>
+        </div>
+
+        <div class="contact-item">
+          <div>
+            <strong>Snapchat</strong>
+            <div class="muted">uk_store7</div>
+          </div>
+          <a class="btn btn-secondary" href="https://www.snapchat.com/add/uk_store7" target="_blank">Open</a>
+        </div>
+      </div>
+
+      <div class="glass">
+        <h3 style="margin-top:0; font-size:1.5rem">Website notes</h3>
+        <div class="list">
+          <div class="list-item">
+            <div class="check">1</div>
+            <div><strong>Replace text anytime</strong><div class="muted">All prices and product names can be edited directly in the HTML file.</div></div>
+          </div>
+          <div class="list-item">
+            <div class="check">2</div>
+            <div><strong>Add logo later</strong><div class="muted">You can swap the U icon with your real UNKNOWN STORE logo.</div></div>
+          </div>
+          <div class="list-item">
+            <div class="check">3</div>
+            <div><strong>Connect to Wix or host directly</strong><div class="muted">This layout can inspire your Wix design or be uploaded as a standalone site.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-line">
+      <div>© 2026 UNKNOWN STORE. All rights reserved.</div>
+      <div>Designed for digital subscriptions, top-ups, and premium services.</div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('show'));
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => navLinks.classList.remove('show'));
+    });
+  </script>
+</body>
+</html>
